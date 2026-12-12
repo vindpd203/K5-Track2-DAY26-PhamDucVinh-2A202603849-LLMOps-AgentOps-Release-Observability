@@ -4,7 +4,7 @@
 
 - Họ tên: Phạm Đức Vinh.
 - MSSV: `2A202603849`, cố định trong `student.yaml` cho toàn bộ lần chạy.
-- Email: chưa cung cấp; học viên bổ sung trước khi nộp.
+- Email: 26ai.vinhpd@vinuni.edu.vn.
 - Repository: https://github.com/vindpd203/K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability
 - Dataset version: `ds-e17b2d7581`, 20 ticket được chọn theo MSSV.
 - Môi trường: Windows, PowerShell, Python 3.13.12 trong `.venv`; CI dùng Python 3.11.
