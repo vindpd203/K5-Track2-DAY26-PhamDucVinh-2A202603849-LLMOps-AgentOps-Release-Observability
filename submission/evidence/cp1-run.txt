@@ -1,0 +1,592 @@
+Command: python src/part1_adk_tracing.py
+Exit code: 1
+Langfuse client is authenticated and ready!
+
+=== Part 1: Google ADK + Langfuse ===
+
+--- Example 1: Hello world agent with a tool call ---
+Hello Langfuse 👋
+
+--- Example 2: Named and filterable traces ---
+Hello Langfuse 👋
+
+--- Example 3: Multi-agent pipeline with Workflow ---
+[researcher] * Langfuse is an open-source observability and analytics platform designed for monitoring, debugging, and evaluating LLM (Large Language Model) applications.
+* It provides tools for trace tracking, prompt management, cost and latency monitoring, and integrates with popular AI frameworks like LangChain, LlamaIndex, and the OpenAI SDK.
+[writer] Langfuse is a handy open-source platform that helps developers easily monitor, debug, and evaluate their LLM applications with features like trace tracking, cost monitoring, and seamless AI framework integrations.
+
+--- Example 4: Score traces with user feedback ---
+Node execution failed with exception
+Traceback (most recent call last):
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\models\google_llm.py", line 385, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\models.py", line 8437, in generate_content
+    return await self._generate_content_with_continuation(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        model=model, contents=contents, config=final_parsed_config
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\models.py", line 8276, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        model=model, contents=contents, config=call_config
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\models.py", line 6868, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'post', path, request_dict, http_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\_api_client.py", line 2433, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        http_request=http_request, http_options=http_options, stream=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\_api_client.py", line 2366, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self._async_request_once, http_request, stream
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\asyncio\__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\asyncio\__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\asyncio\__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\_api_client.py", line 2341, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\errors.py", line 301, in raise_error_async
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-3.6-flash, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 41.958872404s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '5'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '41s'}]}}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\openinference\instrumentation\google_adk\_wrappers.py", line 327, in __call__
+    return await wrapped(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+    ...<8 lines>...
+        break
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+    ...<4 lines>...
+      yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_llm_agent_wrapper.py", line 555, in run_llm_agent_as_node
+    async for event in run_iter:
+    ...<82 lines>...
+        break
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\openinference\instrumentation\google_adk\_wrappers.py", line 252, in _aiter
+    async for event in generator:
+    ...<24 lines>...
+        yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\base_agent.py", line 377, in run_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+      yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\base_agent.py", line 442, in _run
+    async for event in agen:
+      yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+    ...<8 lines>...
+        should_pause = True
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+    ...<3 lines>...
+        break
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 378, in _run_one_step_async
+    async for llm_response in agen:
+    ...<22 lines>...
+          yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 561, in _call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+    ...<20 lines>...
+      yield llm_response
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 611, in _run_and_handle_error
+    async for response in agen:
+      yield response
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+      has_unfinished_partial_stream = bool(llm_response.partial)
+      yield llm_response
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+      tel_ctx.record_llm_response(invocation_context, llm_response)
+      yield llm_response
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 1119, in time_model_awaits
+    async for response in responses:
+      yield response
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\models\google_llm.py", line 413, in generate_content_async
+    raise _ResourceExhaustedError(ce) from ce
+google.adk.models.google_llm._ResourceExhaustedError: 
+On how to mitigate this issue, please refer to:
+
+https://google.github.io/adk-docs/agents/models/google-gemini/#error-code-429-resource_exhausted
+
+
+429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-3.6-flash, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 41.958872404s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '5'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '41s'}]}}
+Root node hello_agent failed.
+Traceback (most recent call last):
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\models\google_llm.py", line 385, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\models.py", line 8437, in generate_content
+    return await self._generate_content_with_continuation(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        model=model, contents=contents, config=final_parsed_config
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\models.py", line 8276, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        model=model, contents=contents, config=call_config
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\models.py", line 6868, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'post', path, request_dict, http_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\_api_client.py", line 2433, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        http_request=http_request, http_options=http_options, stream=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\_api_client.py", line 2366, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self._async_request_once, http_request, stream
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\asyncio\__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\asyncio\__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\asyncio\__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\_api_client.py", line 2341, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\errors.py", line 301, in raise_error_async
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-3.6-flash, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 41.958872404s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '5'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '41s'}]}}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\runners.py", line 873, in _cleanup_root_task
+    await task
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner_utils.py", line 282, in _drive_root_node
+    raise e.error
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\openinference\instrumentation\google_adk\_wrappers.py", line 327, in __call__
+    return await wrapped(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+    ...<8 lines>...
+        break
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+    ...<4 lines>...
+      yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_llm_agent_wrapper.py", line 555, in run_llm_agent_as_node
+    async for event in run_iter:
+    ...<82 lines>...
+        break
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\openinference\instrumentation\google_adk\_wrappers.py", line 252, in _aiter
+    async for event in generator:
+    ...<24 lines>...
+        yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\base_agent.py", line 377, in run_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+      yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\base_agent.py", line 442, in _run
+    async for event in agen:
+      yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+    ...<8 lines>...
+        should_pause = True
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+    ...<3 lines>...
+        break
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 378, in _run_one_step_async
+    async for llm_response in agen:
+    ...<22 lines>...
+          yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 561, in _call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+    ...<20 lines>...
+      yield llm_response
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 611, in _run_and_handle_error
+    async for response in agen:
+      yield response
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+      has_unfinished_partial_stream = bool(llm_response.partial)
+      yield llm_response
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+      tel_ctx.record_llm_response(invocation_context, llm_response)
+      yield llm_response
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 1119, in time_model_awaits
+    async for response in responses:
+      yield response
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\models\google_llm.py", line 413, in generate_content_async
+    raise _ResourceExhaustedError(ce) from ce
+google.adk.models.google_llm._ResourceExhaustedError: 
+On how to mitigate this issue, please refer to:
+
+https://google.github.io/adk-docs/agents/models/google-gemini/#error-code-429-resource_exhausted
+
+
+429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-3.6-flash, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 41.958872404s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '5'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '41s'}]}}
+Traceback (most recent call last):
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\models\google_llm.py", line 385, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\models.py", line 8437, in generate_content
+    return await self._generate_content_with_continuation(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        model=model, contents=contents, config=final_parsed_config
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\models.py", line 8276, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        model=model, contents=contents, config=call_config
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\models.py", line 6868, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        'post', path, request_dict, http_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\_api_client.py", line 2433, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        http_request=http_request, http_options=http_options, stream=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\_api_client.py", line 2366, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self._async_request_once, http_request, stream
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\asyncio\__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\asyncio\__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\tenacity\asyncio\__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\_api_client.py", line 2341, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\genai\errors.py", line 301, in raise_error_async
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-3.6-flash, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 41.958872404s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '5'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '41s'}]}}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\src\part1_adk_tracing.py", line 194, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\src\part1_adk_tracing.py", line 188, in main
+    asyncio.run(run_part1_google_adk(langfuse))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\src\part1_adk_tracing.py", line 157, in run_part1_google_adk
+    async for event in runner.run_async(user_id=USER_ID, session_id=SCORED_SESSION_ID, new_message=user_msg):
+    ...<3 lines>...
+            span.update(output=final_response)
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\openinference\instrumentation\google_adk\_wrappers.py", line 188, in _aiter
+    async for event in generator:
+    ...<22 lines>...
+        yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\runners.py", line 1234, in run_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\runners.py", line 581, in _run_node_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner_utils.py", line 327, in run_node_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner_utils.py", line 306, in _run
+    await runner._cleanup_root_task(  # pylint: disable=protected-access
+        task, runner.agent.name
+    )
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\runners.py", line 873, in _cleanup_root_task
+    await task
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner_utils.py", line 282, in _drive_root_node
+    raise e.error
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\openinference\instrumentation\google_adk\_wrappers.py", line 327, in __call__
+    return await wrapped(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 421, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_node_runner.py", line 433, in _run_node_loop
+    async for event in agen:
+    ...<8 lines>...
+        break
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_base_node.py", line 218, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 710, in _run_impl
+    async for event in agen:
+    ...<4 lines>...
+      yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\workflow\_llm_agent_wrapper.py", line 555, in run_llm_agent_as_node
+    async for event in run_iter:
+    ...<82 lines>...
+        break
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\openinference\instrumentation\google_adk\_wrappers.py", line 252, in _aiter
+    async for event in generator:
+    ...<24 lines>...
+        yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\base_agent.py", line 377, in run_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\base_agent.py", line 479, in _run_with_lifecycle
+    async for event in agen:
+      yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\base_agent.py", line 442, in _run
+    async for event in agen:
+      yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\agents\llm_agent.py", line 659, in _run_async_impl
+    async for event in agen:
+    ...<8 lines>...
+        should_pause = True
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 295, in run_async
+    async for event in agen:
+    ...<3 lines>...
+        break
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 378, in _run_one_step_async
+    async for llm_response in agen:
+    ...<22 lines>...
+          yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 561, in _call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+      yield event
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+    ...<20 lines>...
+      yield llm_response
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\base_llm_flow.py", line 611, in _run_and_handle_error
+    async for response in agen:
+      yield response
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+      has_unfinished_partial_stream = bool(llm_response.partial)
+      yield llm_response
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 66, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\utils\_runner_utils.py", line 93, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\flows\llm_flows\core\_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+      tel_ctx.record_llm_response(invocation_context, llm_response)
+      yield llm_response
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\telemetry\_instrumentation.py", line 1119, in time_model_awaits
+    async for response in responses:
+      yield response
+  File "C:\Users\Admin\Desktop\Vin_AI\Day26\K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability\.venv\Lib\site-packages\google\adk\models\google_llm.py", line 413, in generate_content_async
+    raise _ResourceExhaustedError(ce) from ce
+google.adk.models.google_llm._ResourceExhaustedError: 
+On how to mitigate this issue, please refer to:
+
+https://google.github.io/adk-docs/agents/models/google-gemini/#error-code-429-resource_exhausted
+
+
+429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 5, model: gemini-3.6-flash, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 41.958872404s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.6-flash'}, 'quotaValue': '5'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '41s'}]}}

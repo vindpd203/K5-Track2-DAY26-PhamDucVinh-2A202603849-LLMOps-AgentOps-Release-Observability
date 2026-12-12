@@ -1,0 +1,5 @@
+Command: python src/run.py eval --bundle release/bundles/v1.yaml --limit 10 --out submission/reports/cp3-v1-small.json
+Exit code: 0
+v1.yaml [sha256:417e8368e80dc27a] dataset ds-e17b2d7581
+  n=10 (chấm 10, coverage 100.0%) | score 90.0% [cat 100.0%, pri 90.0%, esc 80.0%] | json_valid 100.0% | tool_err 0.0% | p95 1057 ms | cost/item $0.000064
+  report: submission\reports\cp3-v1-small.json

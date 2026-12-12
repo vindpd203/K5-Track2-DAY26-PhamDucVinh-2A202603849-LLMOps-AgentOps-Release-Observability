@@ -1,0 +1,5 @@
+Command: python src/run.py eval --bundle scratch/v1-temp.yaml --out submission/reports/cp3-v1-temp.json
+Exit code: 0
+v1-temp.yaml [sha256:a33ffb63ffb9a93f] dataset ds-e17b2d7581
+  n=20 (chấm 20, coverage 100.0%) | score 78.3% [cat 90.0%, pri 75.0%, esc 70.0%] | json_valid 100.0% | tool_err 0.0% | p95 1057 ms | cost/item $0.000065
+  report: submission\reports\cp3-v1-temp.json

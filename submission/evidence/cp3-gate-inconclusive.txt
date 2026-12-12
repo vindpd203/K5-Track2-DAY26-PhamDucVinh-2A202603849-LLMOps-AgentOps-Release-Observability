@@ -1,0 +1,5 @@
+Command: python src/run.py gate --baseline submission/reports/eval-v1-417e8368.json --candidate submission/reports/cp3-v1-small.json
+Exit code: 2
+
+GATE (gate-v1): INCONCLUSIVE
+  - candidate: n=10 < 15
