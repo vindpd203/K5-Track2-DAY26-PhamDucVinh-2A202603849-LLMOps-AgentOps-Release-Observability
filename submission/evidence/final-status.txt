@@ -1,0 +1,13 @@
+Command: python src/run.py status
+Exit code: 0
+production -> v2 sha256:81826d5f788557fe (release/bundles/v2.yaml)
+  v1 sha256:417e8368e80dc27a logix-mini release/bundles/v1.yaml | v1 baseline production
+  v2 sha256:81826d5f788557fe logix-mini release/bundles/v2.yaml | Clarify escalate conditions after baseline escalate accuracy 75%; preserve model, decoding and tool schema. <- production
+  v3 sha256:6928ee3f1de37889 logix-mini release/bundles/v3-hotfix.yaml | Giảm chi phí output token theo yêu cầu tài chính
+
+Audit gần nhất:
+  2026-12-12T08:17:52+00:00 rel-7d54a0dd92 INCONCLUSIVE paused             v2 -> production v1
+  2026-12-12T08:18:37+00:00 rel-f61c1481ed PASS         promoted           v2 -> production v2
+  2026-12-12T08:20:40+00:00 rel-c2b82d479e FAIL         blocked            v3 -> production v2
+  2026-12-12T08:21:50+00:00 rel-e1f05d33c6 FAIL         override-promoted  v3 -> production v3
+  2026-12-12T08:22:09+00:00 rel-94921111d0 ROLLBACK     rolled-back        v2 -> production v2

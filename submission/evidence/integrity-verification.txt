@@ -1,0 +1,4 @@
+Protected files unchanged: 24
+release.py changes confined to decide_and_record
+Credential scan: no configured secret credentials found in source/evidence/report/release. Public project identifier in Langfuse URLs and API projectId is intentionally retained.
+.env ignored: .env

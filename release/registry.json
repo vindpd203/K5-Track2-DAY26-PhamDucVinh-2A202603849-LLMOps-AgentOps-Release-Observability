@@ -46,6 +46,20 @@
       "to": 2,
       "at": "2026-12-12T08:18:37+00:00",
       "reason": "gate PASS: rel-f61c1481ed"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T08:21:50+00:00",
+      "reason": "Lab CP5: simulate Sales emergency pressure to observe rejected hotfix, then rollback immediately (INC-20261212-26)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T08:22:08+00:00",
+      "reason": "rollback: INC-20261212-26: all 20 hotfix outputs truncated; restore verified v2 (INC-20261212-26)"
     }
   ]
 }

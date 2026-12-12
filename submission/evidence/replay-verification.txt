@@ -1,0 +1,13 @@
+submission/reports/cp3-v1-small.json: metrics and outputs match; all trace ids present
+submission/reports/cp3-v1-temp.json: metrics and outputs match; all trace ids present
+submission/reports/cp5-production-regression.json: metrics and outputs match; all trace ids present
+submission/reports/eval-v1-417e8368.json: metrics and outputs match; all trace ids present
+submission/reports/rel-7d54a0dd92-baseline.json: metrics and outputs match; all trace ids present
+submission/reports/rel-7d54a0dd92-candidate.json: metrics and outputs match; all trace ids present
+submission/reports/rel-c2b82d479e-baseline.json: metrics and outputs match; all trace ids present
+submission/reports/rel-c2b82d479e-candidate.json: metrics and outputs match; all trace ids present
+submission/reports/rel-e1f05d33c6-baseline.json: metrics and outputs match; all trace ids present
+submission/reports/rel-e1f05d33c6-candidate.json: metrics and outputs match; all trace ids present
+submission/reports/rel-f61c1481ed-baseline.json: metrics and outputs match; all trace ids present
+submission/reports/rel-f61c1481ed-candidate.json: metrics and outputs match; all trace ids present
+All gate reports replay exactly; generated hotfix matches make-fault; registered digests match; production=v2.

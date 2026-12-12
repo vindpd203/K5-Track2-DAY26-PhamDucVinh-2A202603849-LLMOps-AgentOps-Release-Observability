@@ -1,0 +1,239 @@
+﻿2026-12-12T08:22:37.0854595Z Current runner version: '2.338.2'
+2026-12-12T08:22:37.0884044Z ##[group]Runner Image Provisioner
+2026-12-12T08:22:37.0885461Z Hosted Compute Agent
+2026-12-12T08:22:37.0886176Z Version: 20261111.635
+2026-12-12T08:22:37.0887005Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T08:22:37.0887888Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T08:22:37.0888768Z Worker ID: {410f7c72-94fe-4182-a2c1-e4f2810cd53e}
+2026-12-12T08:22:37.0889657Z Region: eastus
+2026-12-12T08:22:37.0890350Z Cloud: Azure
+2026-12-12T08:22:37.0891010Z ##[endgroup]
+2026-12-12T08:22:37.0892840Z ##[group]Operating System
+2026-12-12T08:22:37.0893697Z Ubuntu
+2026-12-12T08:22:37.0894350Z 26.04.1
+2026-12-12T08:22:37.0895072Z LTS
+2026-12-12T08:22:37.0895681Z ##[endgroup]
+2026-12-12T08:22:37.0896406Z ##[group]Runner Image
+2026-12-12T08:22:37.0897121Z Image: ubuntu-26.04
+2026-12-12T08:22:37.0897903Z Version: 20261129.15.1
+2026-12-12T08:22:37.0899498Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-12T08:22:37.0901546Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-12T08:22:37.0903011Z ##[endgroup]
+2026-12-12T08:22:37.0904575Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T08:22:37.0906992Z Contents: read
+2026-12-12T08:22:37.0907722Z Metadata: read
+2026-12-12T08:22:37.0908447Z Packages: read
+2026-12-12T08:22:37.0909143Z ##[endgroup]
+2026-12-12T08:22:37.0911682Z Secret source: Actions
+2026-12-12T08:22:37.0912978Z Cache mode: write
+2026-12-12T08:22:37.0914134Z Prepare workflow directory
+2026-12-12T08:22:37.1274621Z Prepare all required actions
+2026-12-12T08:22:37.1313487Z Getting action download info
+2026-12-12T08:22:37.3687753Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-12T08:22:37.5063195Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-12T08:22:37.7184016Z Complete job name: gate
+2026-12-12T08:22:37.7901320Z ##[group]Run actions/checkout@v4
+2026-12-12T08:22:37.7901998Z with:
+2026-12-12T08:22:37.7902369Z   fetch-depth: 0
+2026-12-12T08:22:37.7903239Z   repository: vindpd203/K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability
+2026-12-12T08:22:37.7906505Z   token: ***
+2026-12-12T08:22:37.7906877Z   ssh-strict: true
+2026-12-12T08:22:37.7907252Z   ssh-user: git
+2026-12-12T08:22:37.7907631Z   persist-credentials: true
+2026-12-12T08:22:37.7908044Z   clean: true
+2026-12-12T08:22:37.7908433Z   sparse-checkout-cone-mode: true
+2026-12-12T08:22:37.7908872Z   fetch-tags: false
+2026-12-12T08:22:37.7909251Z   show-progress: true
+2026-12-12T08:22:37.7909626Z   lfs: false
+2026-12-12T08:22:37.7909985Z   submodules: false
+2026-12-12T08:22:37.7910367Z   set-safe-directory: true
+2026-12-12T08:22:37.7910797Z   allow-unsafe-pr-checkout: false
+2026-12-12T08:22:37.7911520Z ##[endgroup]
+2026-12-12T08:22:38.0498139Z Syncing repository: vindpd203/K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability
+2026-12-12T08:22:38.0501224Z ##[group]Getting Git version info
+2026-12-12T08:22:38.0503696Z Working directory is '/home/runner/work/K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability/K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability'
+2026-12-12T08:22:38.0506493Z [command]/usr/bin/git version
+2026-12-12T08:22:38.0519854Z git version 2.56.1
+2026-12-12T08:22:38.0541686Z ##[endgroup]
+2026-12-12T08:22:38.0555662Z Temporarily overriding HOME='/home/runner/work/_temp/8d2502bb-8980-454b-9402-05f946128178' before making global git config changes
+2026-12-12T08:22:38.0559401Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T08:22:38.0562307Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability/K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability
+2026-12-12T08:22:38.0701335Z Deleting the contents of '/home/runner/work/K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability/K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability'
+2026-12-12T08:22:38.0704761Z ##[group]Initializing the repository
+2026-12-12T08:22:38.0712391Z [command]/usr/bin/git init /home/runner/work/K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability/K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability
+2026-12-12T08:22:38.0911822Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T08:22:38.0913643Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T08:22:38.0915440Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T08:22:38.0916903Z hint: call:
+2026-12-12T08:22:38.0917747Z hint:
+2026-12-12T08:22:38.0918708Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T08:22:38.0919924Z hint:
+2026-12-12T08:22:38.0921021Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T08:22:38.0922796Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T08:22:38.0924158Z hint:
+2026-12-12T08:22:38.0925029Z hint: 	git branch -m <name>
+2026-12-12T08:22:38.0925946Z hint:
+2026-12-12T08:22:38.0927062Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T08:22:38.0935794Z Initialized empty Git repository in /home/runner/work/K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability/K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability/.git/
+2026-12-12T08:22:38.0946811Z [command]/usr/bin/git remote add origin https://github.com/vindpd203/K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability
+2026-12-12T08:22:38.1024071Z ##[endgroup]
+2026-12-12T08:22:38.1025032Z ##[group]Disabling automatic garbage collection
+2026-12-12T08:22:38.1045216Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-12T08:22:38.1126170Z ##[endgroup]
+2026-12-12T08:22:38.1144328Z ##[group]Setting up auth
+2026-12-12T08:22:38.1145520Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T08:22:38.1148784Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T08:22:38.1648141Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T08:22:38.1677934Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T08:22:38.1927623Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T08:22:38.1960888Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T08:22:38.2196607Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T08:22:38.2232695Z ##[endgroup]
+2026-12-12T08:22:38.2233539Z ##[group]Fetching the repository
+2026-12-12T08:22:38.2240348Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-12T08:22:38.5544949Z From https://github.com/vindpd203/K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability
+2026-12-12T08:22:38.5546974Z  * [new branch]      incident/v3-hotfix    -> origin/incident/v3-hotfix
+2026-12-12T08:22:38.5548481Z  * [new branch]      main                  -> origin/main
+2026-12-12T08:22:38.5550086Z  * [new branch]      release/v2-escalation -> origin/release/v2-escalation
+2026-12-12T08:22:38.5554318Z [command]/usr/bin/git branch --list --remote origin/incident/v3-hotfix
+2026-12-12T08:22:38.5579901Z   origin/incident/v3-hotfix
+2026-12-12T08:22:38.5588466Z [command]/usr/bin/git rev-parse refs/remotes/origin/incident/v3-hotfix
+2026-12-12T08:22:38.5611155Z b4bde00de83315aa5b1d17905a75fc4fa77b4811
+2026-12-12T08:22:38.5616074Z ##[endgroup]
+2026-12-12T08:22:38.5617442Z ##[group]Determining the checkout info
+2026-12-12T08:22:38.5619028Z ##[endgroup]
+2026-12-12T08:22:38.5627725Z [command]/usr/bin/git sparse-checkout disable
+2026-12-12T08:22:38.5671710Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-12T08:22:38.5702863Z ##[group]Checking out the ref
+2026-12-12T08:22:38.5705188Z [command]/usr/bin/git checkout --progress --force -B incident/v3-hotfix refs/remotes/origin/incident/v3-hotfix
+2026-12-12T08:22:38.5805237Z Switched to a new branch 'incident/v3-hotfix'
+2026-12-12T08:22:38.5809565Z branch 'incident/v3-hotfix' set up to track 'origin/incident/v3-hotfix'.
+2026-12-12T08:22:38.5818028Z ##[endgroup]
+2026-12-12T08:22:38.5860248Z [command]/usr/bin/git log -1 --format=%H
+2026-12-12T08:22:38.5883649Z b4bde00de83315aa5b1d17905a75fc4fa77b4811
+2026-12-12T08:22:38.6198369Z ##[group]Run actions/setup-python@v5
+2026-12-12T08:22:38.6199352Z with:
+2026-12-12T08:22:38.6200070Z   python-version: 3.11
+2026-12-12T08:22:38.6200895Z   check-latest: false
+2026-12-12T08:22:38.6208420Z   token: ***
+2026-12-12T08:22:38.6209192Z   update-environment: true
+2026-12-12T08:22:38.6210071Z   allow-prereleases: false
+2026-12-12T08:22:38.6210946Z   freethreaded: false
+2026-12-12T08:22:38.6211733Z ##[endgroup]
+2026-12-12T08:22:38.7317533Z ##[group]Installed versions
+2026-12-12T08:22:38.7398399Z (node:2188) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T08:22:38.7401220Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T08:22:38.7403429Z Successfully set up CPython (3.11.18)
+2026-12-12T08:22:38.7405573Z ##[endgroup]
+2026-12-12T08:22:38.7640401Z ##[group]Run pip install "pyyaml>=6.0" "python-dotenv>=1.0" "pytest>=8.0"
+2026-12-12T08:22:38.7643072Z [36;1mpip install "pyyaml>=6.0" "python-dotenv>=1.0" "pytest>=8.0"[0m
+2026-12-12T08:22:38.7698260Z shell: /usr/bin/bash -e {0}
+2026-12-12T08:22:38.7778010Z env:
+2026-12-12T08:22:38.7779301Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T08:22:38.7780889Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-12T08:22:38.7782425Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T08:22:38.7784073Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T08:22:38.7785460Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T08:22:38.7786868Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-12T08:22:38.7788058Z ##[endgroup]
+2026-12-12T08:22:39.8340903Z Collecting pyyaml>=6.0
+2026-12-12T08:22:39.8547581Z   Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-12-12T08:22:39.8659588Z Collecting python-dotenv>=1.0
+2026-12-12T08:22:39.8690368Z   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+2026-12-12T08:22:39.8976002Z Collecting pytest>=8.0
+2026-12-12T08:22:39.9006724Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-12-12T08:22:39.9105997Z Collecting iniconfig>=2 (from pytest>=8.0)
+2026-12-12T08:22:39.9134809Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-12-12T08:22:39.9240946Z Collecting packaging>=24 (from pytest>=8.0)
+2026-12-12T08:22:39.9273546Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-12-12T08:22:39.9443217Z Collecting pluggy<2,>=1.6 (from pytest>=8.0)
+2026-12-12T08:22:39.9477413Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-12-12T08:22:39.9598022Z Collecting pygments>=2.15 (from pytest>=8.0)
+2026-12-12T08:22:39.9627193Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-12-12T08:22:39.9688327Z Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+2026-12-12T08:22:39.9806222Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 82.8 MB/s  0:00:00
+2026-12-12T08:22:39.9835510Z Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+2026-12-12T08:22:39.9878809Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-12-12T08:22:39.9948579Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-12-12T08:22:39.9994297Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-12-12T08:22:40.0036458Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-12-12T08:22:40.0090861Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-12-12T08:22:40.0392027Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 34.9 MB/s  0:00:00
+2026-12-12T08:22:40.1162161Z Installing collected packages: pyyaml, python-dotenv, pygments, pluggy, packaging, iniconfig, pytest
+2026-12-12T08:22:41.0076038Z 
+2026-12-12T08:22:41.0085395Z Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0 python-dotenv-1.2.4 pyyaml-6.0.4
+2026-12-12T08:22:41.0092357Z 
+2026-12-12T08:22:41.0093043Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+2026-12-12T08:22:41.0093539Z [notice] To update, run: pip install --upgrade pip
+2026-12-12T08:22:41.0653317Z ##[group]Run pytest -q
+2026-12-12T08:22:41.0653575Z [36;1mpytest -q[0m
+2026-12-12T08:22:41.0684832Z shell: /usr/bin/bash -e {0}
+2026-12-12T08:22:41.0685066Z env:
+2026-12-12T08:22:41.0685302Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T08:22:41.0685646Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-12T08:22:41.0685988Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T08:22:41.0686287Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T08:22:41.0686586Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T08:22:41.0686884Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-12T08:22:41.0687163Z ##[endgroup]
+2026-12-12T08:22:41.5605305Z ...................................................                      [100%]
+2026-12-12T08:22:41.5605811Z 51 passed in 0.16s
+2026-12-12T08:22:41.5833851Z ##[group]Run if [ -n "$INPUT_CANDIDATE" ]; then
+2026-12-12T08:22:41.5834165Z [36;1mif [ -n "$INPUT_CANDIDATE" ]; then[0m
+2026-12-12T08:22:41.5834399Z [36;1m  files="$INPUT_CANDIDATE"[0m
+2026-12-12T08:22:41.5834610Z [36;1melse[0m
+2026-12-12T08:22:41.5834960Z [36;1m  files=$(git diff --name-only --diff-filter=AM "origin/$BASE_REF...HEAD" -- 'release/bundles/*.yaml')[0m
+2026-12-12T08:22:41.5835372Z [36;1mfi[0m
+2026-12-12T08:22:41.5835699Z [36;1mif [ -z "$files" ]; then echo "PR không thêm/sửa bundle nào -> bỏ qua gate"; exit 0; fi[0m
+2026-12-12T08:22:41.5836072Z [36;1mstatus=0[0m
+2026-12-12T08:22:41.5836248Z [36;1mfor f in $files; do[0m
+2026-12-12T08:22:41.5836448Z [36;1m  echo "::group::gate $f"[0m
+2026-12-12T08:22:41.5836714Z [36;1m  python src/run.py ci --candidate "$f" || status=$?[0m
+2026-12-12T08:22:41.5836999Z [36;1m  echo "::endgroup::"[0m
+2026-12-12T08:22:41.5837191Z [36;1mdone[0m
+2026-12-12T08:22:41.5837451Z [36;1m# exit 1 = FAIL, 2 = INCONCLUSIVE: cả hai đều chặn merge[0m
+2026-12-12T08:22:41.5837731Z [36;1mexit $status[0m
+2026-12-12T08:22:41.5868847Z shell: /usr/bin/bash -e {0}
+2026-12-12T08:22:41.5869057Z env:
+2026-12-12T08:22:41.5869283Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T08:22:41.5869630Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-12T08:22:41.5869971Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T08:22:41.5870268Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T08:22:41.5870558Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-12T08:22:41.5870849Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-12T08:22:41.5871129Z   INPUT_CANDIDATE: release/bundles/v3-hotfix.yaml
+2026-12-12T08:22:41.5871358Z   BASE_REF: 
+2026-12-12T08:22:41.5871686Z ##[endgroup]
+2026-12-12T08:22:41.5921763Z ##[group]gate release/bundles/v3-hotfix.yaml
+2026-12-12T08:22:41.6580270Z baseline  v2 sha256:81826d5f788557fe
+2026-12-12T08:22:41.6581534Z   n=20 (chấm 20, coverage 100.0%) | score 96.7% [cat 100.0%, pri 90.0%, esc 100.0%] | json_valid 100.0% | tool_err 0.0% | p95 1073 ms | cost/item $0.000073
+2026-12-12T08:22:41.6582278Z candidate v3-hotfix.yaml sha256:6928ee3f1de37889
+2026-12-12T08:22:41.6583251Z   n=20 (chấm 20, coverage 100.0%) | score 0.0% [cat 0.0%, pri 0.0%, esc 0.0%] | json_valid 0.0% | tool_err 0.0% | p95 947 ms | cost/item $0.000060
+2026-12-12T08:22:41.6583974Z 
+2026-12-12T08:22:41.6584081Z GATE (gate-v1): FAIL
+2026-12-12T08:22:41.6584354Z   [X  ] json_valid_rate          0.0000 >= 0.95
+2026-12-12T08:22:41.6584724Z   [OK ] tool_error_rate          0.0000 <= 0.05
+2026-12-12T08:22:41.6585064Z   [X  ] score_drop               0.9667 <= 0.02
+2026-12-12T08:22:41.6585397Z   [OK ] p95_latency_ratio        0.8826 <= 1.3
+2026-12-12T08:22:41.6585748Z   [OK ] cost_ratio               0.8219 <= 2.0
+2026-12-12T08:22:41.6586087Z   - json_valid_rate: 0.0 violates >= 0.95
+2026-12-12T08:22:41.6586445Z   - score_drop: 0.966667 violates <= 0.02
+2026-12-12T08:22:41.6663863Z ##[endgroup]
+2026-12-12T08:22:41.6675448Z ##[error]Process completed with exit code 1.
+2026-12-12T08:22:41.6795378Z Post job cleanup.
+2026-12-12T08:22:41.7536282Z [command]/usr/bin/git version
+2026-12-12T08:22:41.7573614Z git version 2.56.1
+2026-12-12T08:22:41.7607196Z Temporarily overriding HOME='/home/runner/work/_temp/9bdcbc25-321c-4b47-a3b4-1d4ae6413129' before making global git config changes
+2026-12-12T08:22:41.7608228Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T08:22:41.7612884Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability/K5-Track2-DAY26-PhamDucVinh-2A202603849-LLMOps-AgentOps-Release-Observability
+2026-12-12T08:22:41.7652188Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T08:22:41.7684894Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T08:22:41.7965410Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T08:22:41.7990182Z http.https://github.com/.extraheader
+2026-12-12T08:22:41.8001483Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-12T08:22:41.8033577Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T08:22:41.8308260Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T08:22:41.8352334Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T08:22:41.8731274Z Cleaning up orphan processes
+2026-12-12T08:22:41.9048387Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+
